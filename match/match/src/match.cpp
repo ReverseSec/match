@@ -1,10 +1,12 @@
 #include <iostream>
+#include <windows.h>
 #include <fstream>
 #include <vector>
 #include <sstream>
 #include <iomanip>
 #include <algorithm>
 #include <regex>
+#include <wincrypt.h>
 
 using namespace std;
 
@@ -87,6 +89,39 @@ vector<size_t> matchregex(const vector<uint8_t>& binary, const string& pattern)
     return matches;
 }
 
+vector<size_t> matchmd5(const vector<uint8_t>& binary, const string& hash) 
+{
+    HCRYPTPROV Prov;
+    HCRYPTHASH Hash;
+    BYTE md5hash[16];
+    DWORD hashsize = 16;
+    vector<size_t> matches;
+
+    CryptAcquireContext(&Prov, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT);
+    CryptCreateHash(Prov, CALG_MD5, 0, 0, &Hash);
+    CryptHashData(Hash, binary.data(), binary.size(), 0);
+    CryptGetHashParam(Hash, HP_HASHVAL, md5hash, &hashsize, 0);
+
+    stringstream md5str;
+    md5str << hex << setw(2) << setfill('0');
+
+    for (int i = 0; i < 16; i++)
+    {
+        md5str << setw(2) << setfill('0') << (int)md5hash[i];
+    }
+
+    string realhash = md5str.str();
+
+    if (realhash == hash)
+    {
+        matches.push_back(0);
+    }
+
+    cout << "[match] md5 " << (realhash == hash ? "matched" : "not matched") << " -> " << hash << endl;
+
+    return matches;
+}
+
 vector<uint8_t> parsebinary(const string& binaryname)
 {
     ifstream binary(binaryname, ios::binary | ios::ate);
@@ -163,6 +198,10 @@ void parseconfig(const string& configname, const vector<uint8_t>& binary)
         else if (config.find("regex -> ") == 0)
         {
             matchregex(binary, config.substr(9));
+        }
+        else if (config.find("md5 -> ") == 0)
+        {
+            matchmd5(binary, config.substr(7));
         }
     }
 }
