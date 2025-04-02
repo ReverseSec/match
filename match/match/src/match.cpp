@@ -210,16 +210,20 @@ int main(int argc, char* argv[])
 {
     if (argc < 3)
     {
-        cout << "[match] usage -> " << "match.exe" << " <binary> <config>\n";
+        cout << "[match] usage -> " << "match.exe <config> <binary>" << endl;
         return 1337;
     }
+    string configname = argv[1];
+    for (int i = 2; i < argc; i++)
+    {
+        string binaryname = argv[i];
+        cout << "[match] initializing " << binaryname << endl;
+        vector<uint8_t> binary = parsebinary(binaryname);
 
-    string binaryname = argv[1];
-    string configname = argv[2];
-
-    vector<uint8_t> binary = parsebinary(binaryname);
-
-    parseconfig(configname, binary);
-
+        if (!binary.empty())
+        {
+            parseconfig(configname, binary);
+        }
+    }
     return 1337;
 }
