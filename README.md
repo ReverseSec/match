@@ -9,6 +9,9 @@ match is a lightweight detection engine designed for detection engineers.
 - Supports Regex
 - Supports Md5
 
+## Usage 
+`match.exe <config> <binary> ...`
+
 ## Example Config (.match)
 ```yaml
 signature -> 13 43 07 67 24 13 09 12 44
