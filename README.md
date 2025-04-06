@@ -4,10 +4,11 @@
 match is a lightweight detection engine designed for detection engineers.
 
 ## Features
-- Supports Signatures with wildcard.</br>
-- Supports Strings with case insensitive
-- Supports Regex
-- Supports Md5
+- Supports **Signatures** with wildcards.
+- Supports **Strings** with case-insensitivity.
+- Supports **Regex** pattern matching.
+- Supports **MD5** hash comparison.
+
 
 ## Usage 
 `match.exe <config> <binary> ...`
