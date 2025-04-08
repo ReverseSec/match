@@ -1,7 +1,10 @@
-# match
-<img src="https://github.com/user-attachments/assets/5d978ebb-e61a-4d46-b279-e127a59b0161" alt="logo" width="300"/>
-
+<p align="center">
+<img src="https://github.com/user-attachments/assets/7abdcc46-6020-473e-a10b-558c2673bea7" alt="logo" width="300"/>
+</p>
+  
+<p align="center">
 match is a lightweight detection engine designed for detection engineers.
+</p>
 
 ## Features
 - Supports **Signatures** with wildcards.
