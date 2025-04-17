@@ -170,11 +170,11 @@ void parseconfig(const string& configname, const vector<uint8_t>& binary)
 
         position = (next == string::npos) ? content.size() : next + 1;
 
-        if (config.find("signature -> ") == 0)
+        if (config.find("signature: ") == 0)
         {
             vector<uint8_t> signature;
             vector<bool> wildcard;
-            istringstream sig(config.substr(13));
+            istringstream sig(config.substr(11));
             string wildcardstr;
             while (sig >> wildcardstr)
             {
@@ -191,17 +191,17 @@ void parseconfig(const string& configname, const vector<uint8_t>& binary)
             }
             matchsignature(binary, signature, wildcard);
         }
-        else if (config.find("string -> ") == 0)
+        else if (config.find("string: ") == 0)
         {
-            matchstring(binary, config.substr(10));
+            matchstring(binary, config.substr(8));
         }
-        else if (config.find("regex -> ") == 0)
+        else if (config.find("regex: ") == 0)
         {
-            matchregex(binary, config.substr(9));
+            matchregex(binary, config.substr(7));
         }
-        else if (config.find("md5 -> ") == 0)
+        else if (config.find("md5: ") == 0)
         {
-            matchmd5(binary, config.substr(7));
+            matchmd5(binary, config.substr(5));
         }
     }
 }
