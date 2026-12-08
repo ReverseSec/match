@@ -3,7 +3,7 @@
 </p>
   
 <p align="center">
-match is a lightweight detection engine designed for detection engineers.
+match is a toy detection engine.
 </p>
 
 ## Features
